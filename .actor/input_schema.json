@@ -1,0 +1,26 @@
+{
+  "title": "Broken Link & Affiliate Revenue Guard Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "pageUrls": {
+      "title": "Publisher / Storefront Page URLs",
+      "type": "array",
+      "description": "Pages whose outbound links will be extracted and checked (max 25 pages per run).",
+      "editor": "stringList",
+      "default": [
+        "https://example.com"
+      ]
+    },
+    "maxLinksPerPage": {
+      "title": "Max Outbound Links Per Page",
+      "type": "integer",
+      "default": 40,
+      "minimum": 5,
+      "maximum": 150
+    }
+  },
+  "required": [
+    "pageUrls"
+  ]
+}
