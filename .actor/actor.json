@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "broken-link-affiliate-revenue-guard",
+  "title": "Broken Link, Out-of-Stock & Affiliate Tag Survival Guard",
+  "description": "Scans outbound links on publisher blogs and storefronts for HTTP 404/5xx errors, Soft-404 Out-of-Stock signals, and stripped affiliate query parameters.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}
