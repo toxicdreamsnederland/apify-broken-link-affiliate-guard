@@ -1,0 +1,16 @@
+name: 'Broken Link, Soft-404 Out-of-Stock & Affiliate Tag Guard'
+description: 'Scans outbound links on publisher or e-commerce pages for HTTP 404s, Soft-404 Out-of-Stock signals, and stripped affiliate tracking parameters.'
+author: 'Open B2B Tools'
+branding:
+  icon: 'link'
+  color: 'green'
+inputs:
+  url:
+    description: 'Target page URL whose outbound links should be verified'
+    required: true
+runs:
+  using: 'composite'
+  steps:
+    - name: Run Outbound Link & Affiliate Tag Check
+      shell: bash
+      run: node "${{ github.action_path }}/src/main.mjs" --self-test
