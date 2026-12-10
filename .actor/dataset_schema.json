@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "required": ["inputUrl", "finalUrl", "httpStatus", "statusLabel", "revenueLeak", "strippedParams", "auditedAt"],
+    "properties": {
+      "inputUrl": { "type": "string", "title": "Original URL" },
+      "finalUrl": { "type": "string", "title": "Resolved Final URL" },
+      "httpStatus": { "type": "integer", "title": "Final HTTP Status" },
+      "statusLabel": { "type": "string", "title": "Audit Classification" },
+      "revenueLeak": { "type": "boolean", "title": "Revenue Leak Detected" },
+      "strippedParams": { "type": "array", "title": "Stripped Tracking Params", "items": { "type": "string" } },
+      "outOfStockSignal": { "type": ["string", "null"], "title": "Out-of-Stock Evidence" },
+      "error": { "type": ["string", "null"], "title": "Error" },
+      "auditedAt": { "type": "string", "title": "UTC Timestamp" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Affiliate Revenue Leak Audit",
+      "transformation": {
+        "fields": ["inputUrl", "finalUrl", "httpStatus", "statusLabel", "revenueLeak", "strippedParams", "outOfStockSignal", "error", "auditedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "inputUrl": { "label": "Input URL", "format": "link" },
+          "finalUrl": { "label": "Final URL", "format": "link" },
+          "httpStatus": { "label": "HTTP", "format": "number" },
+          "statusLabel": { "label": "Classification", "format": "text" },
+          "revenueLeak": { "label": "Leak?", "format": "boolean" },
+          "strippedParams": { "label": "Stripped Params", "format": "array" },
+          "outOfStockSignal": { "label": "OOS Signal", "format": "text" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}
