@@ -1,12 +1,18 @@
 {
   "actorSpecification": 1,
-  "name": "broken-link-affiliate-revenue-guard",
-  "title": "Broken Link, Out-of-Stock & Affiliate Tag Survival Guard",
-  "description": "Scans outbound links on publisher blogs and storefronts for HTTP 404/5xx errors, Soft-404 Out-of-Stock signals, and stripped affiliate query parameters.",
+  "name": "affiliate-revenue-leak-scanner",
+  "title": "Affiliate Revenue Leak, Soft-404 & Out-of-Stock Scanner",
+  "description": "Detects broken 404s, HTTP 200 out-of-stock pages, homepage redirect dumps, and stripped affiliate tracking parameters across commercial URLs.",
   "version": "1.0",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
   "meta": {
-    "templateId": "js-start"
+    "templateId": "js-crawlee-empty",
+    "generatedBy": "SuperOS-Apify-Factory"
   },
   "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
   "dockerfile": "../Dockerfile"
 }
