@@ -1,15 +1,14 @@
 {
-  "name": "apify-broken-link-affiliate-guard",
+  "name": "affiliate-revenue-leak-scanner",
   "version": "1.0.0",
   "type": "module",
-  "description": "Detects 404s, soft-404 out-of-stock pages, and stripped affiliate tracking parameters.",
+  "description": "Pay-Per-Event Affiliate Broken Link, Soft-404, Out-of-Stock & Tracking Param Survival Scanner Actor.",
   "main": "src/main.mjs",
   "scripts": {
     "start": "node src/main.mjs",
-    "test": "node src/main.mjs --self-test"
+    "test": "node tests/run_10_cases.mjs"
   },
   "dependencies": {
-    "apify": "^3.2.0"
-  },
-  "license": "MIT"
+    "apify": "^3.4.0"
+  }
 }
