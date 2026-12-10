@@ -1,26 +1,42 @@
 {
-  "title": "Broken Link & Affiliate Revenue Guard Input",
+  "title": "Affiliate Revenue Leak Scanner Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "pageUrls": {
-      "title": "Publisher / Storefront Page URLs",
+    "links": {
+      "title": "Target Commercial / Affiliate URLs",
       "type": "array",
-      "description": "Pages whose outbound links will be extracted and checked (max 25 pages per run).",
+      "description": "List of public product or affiliate redirect URLs to inspect (max 250 per run, max 2048 chars each).",
       "editor": "stringList",
-      "default": [
-        "https://example.com"
-      ]
+      "minItems": 1,
+      "maxItems": 250,
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "prefill": ["https://revenueguard.dynonode.com/demo-affiliate-article.html"]
     },
-    "maxLinksPerPage": {
-      "title": "Max Outbound Links Per Page",
+    "expectedTagParams": {
+      "title": "Expected Affiliate Tag Parameters",
+      "type": "array",
+      "description": "Tracking query parameters expected to survive redirects (max 25 params, max 64 chars each).",
+      "editor": "stringList",
+      "maxItems": 25,
+      "items": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "default": ["tag", "awc", "tt", "ref", "sca_ref", "subid", "clickref", "epi", "pubref"],
+      "prefill": ["tag", "awc", "tt", "ref", "sca_ref", "subid", "clickref", "epi", "pubref"]
+    },
+    "maxLinks": {
+      "title": "Maximum Links Cap",
       "type": "integer",
-      "default": 40,
-      "minimum": 5,
-      "maximum": 150
+      "default": 50,
+      "minimum": 1,
+      "maximum": 250,
+      "description": "Hard ceiling on audited links per run (bounded cap: 1..250)."
     }
   },
-  "required": [
-    "pageUrls"
-  ]
+  "required": ["links"]
 }
