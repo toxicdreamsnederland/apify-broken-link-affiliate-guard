@@ -1,16 +1,14 @@
-# Broken Link, Out-of-Stock & Affiliate Tag Guard (Apify Actor)
+# Affiliate Revenue Leak & Out-of-Stock Scanner
 
-Standard HTTP 404 checkers miss the #1 silent affiliate killer: links that return **HTTP 200 OK** while the product is **"Currently Unavailable / Out of Stock"** or a `302` redirect strips your `?tag=` / `subid` parameter.
+Audits commercial and affiliate product links to uncover silent revenue leaks: hard **HTTP 404/5xx**, silent **HTTP 200 Out-of-Stock** (`schema.org/OutOfStock` / `InStock`-aware availability inspection), **homepage redirect dumps**, and **stripped affiliate tracking parameters** (`tag`, `awc`, `tt`, `ref`, `subid`, `clickref`, `epi`, `pubref`; networks that consume parameters at intermediate redirect hops and set cookies rather than forwarding params in the final query string can override `expectedTagParams` per network). Requests `Accept-Encoding: identity` to evaluate clean uncompressed HTML.
 
-## Want the Instant Chrome/Edge Browser Extension + Daily Cloud Alerts?
-👉 **RevenueGuard 404:** [https://revenueguard.dynonode.com](https://revenueguard.dynonode.com) (€29 one-time license or €19/mo automated cloud monitor).
+## Pay-Per-Event (PPE) Pricing & Bounded Caps
+- **Event `link-audited`:** **$0.015 USD per completed public HTTP evaluation** (valid HTTP 404/410/500/200 checks are billed; WAF/gateway/anti-bot challenges `403`/`429`/`502`/`503`/`504`, private/blocked URLs, >2048-char URLs, SSRF redirects, DNS failures, timeouts, and >1.5 MB responses are labeled separately at **$0.00 / 0 events** — ensure synthetic Apify platform events `apify-default-dataset-item` and `apify-actor-start` remain disabled in Console).
+- **Atomic Budget Enforcement:** Calls `Actor.charge()` and delivers dataset output only when `chargedCount > 0`, breaking immediately on `eventChargeLimitReached`.
+- **Hard Execution Ceiling:** Bounded to **1 to 250 deduplicated links per run** (`maxLinks` capped at `250`, HTTP stream capped at `1.5 MB`, combined DNS+HTTP hard wall-clock per-item deadline `8s`, run-level cap `180s` which truncates slow >1s/item batches early, and max `4` total uncharged failures per run).
+- **Unit Margin Disclosure (`96.3%` item / `80.56%` worst-case paid batch at `$0.40/CU-hr`):** Using Apify Starter `$0.40/CU-hr` at `512 MB` max memory, an `8s` deadline costs `$0.000444` vs `$0.012` net payout (**`96.3%`**); `1` paid event + `4` full `8s` timeouts + cold start (`42s` total = `$0.00233` compute) retains **`80.56%` (`>= 75%`)**. All-failing runs (`0` paid events + `4` timeouts) produce negative margin (`~$0.002` strictly bounded exposure by the 4-failure circuit breaker).
 
-<!-- DYNONODE-V6-GLOBAL-MESH -->
----
-## Official MCP Registry, Free Live Scanners & Open Benchmarks (DynoNode v6.0)
+## IP-Pinned Socket & IPv6-Embedded SSRF Protection
+Uses `redirect: "manual"` (max 4 hops, blocking `https -> http` downgrades, destroying 3xx response sockets immediately) and is **IP-pinned to the validated DNS result** on `node:http`/`node:https` sockets (`agent: false`, `80/443/8080/8443` web ports only, userinfo rejected, Node 20+ `all:true` lookup compatible). Blocks loopback, RFC1918, CGNAT, TEST-NET, `169.254.0.0/16`, special-purpose IPv4/IPv6 ranges, Teredo (`2001::/32`), NAT64 (`64:ff9b:1::/48`), IPv6 ULA/link-local/site-local, AND hex embedded IPv4 in `::ffff:0:0/96`, `::ffff:0:0:0/96`, `::/96`, `64:ff9b::/96`, and `2002::/16`.
 
-- **Official MCP Registry (`registry.modelcontextprotocol.io`):** `io.github.toxicdreamsnederland/dynonode-mcp` · `io.github.toxicdreamsnederland/sqlpulse-mcp` · `io.github.toxicdreamsnederland/dynonode-compliance-mcp` · `io.github.toxicdreamsnederland/dynonode-guard`
-- **Remote Streamable-HTTP MCP Endpoint (8 Tools, Zero Local Setup):** `https://pay.dynonode.com/mcp` ([Documentation](https://mcp.dynonode.com))
-- **10 Free Legal, WCAG 2.2 AA, EU AI Act & FinOps Scanners (EN · DE · FR · ES · NL):** [https://www.dynonode.com/tools/](https://www.dynonode.com/tools/)
-- **2026 Global Web Accessibility & AI-GEO Readiness Open Dataset (CC-BY-4.0):** [https://www.dynonode.com/stats/](https://www.dynonode.com/stats/)
-- **Crown-Jewel Engineering Labs:** [WCAG Sentinel](https://wcag.dynonode.com) · [EU AI Act Sentinel](https://aiact.dynonode.com) · [SQLPulse](https://sqlpulse.dynonode.com) · [TokenLedger](https://tokenledger.dynonode.com) · [RevenueGuard](https://revenueguard.dynonode.com) · [SupaLaunch](https://supalaunch.dynonode.com)
+Published by **Toxic Dreams (d/b/a DynoNode)** · Deurne, NL · KvK `74716344` · EU VAT `NL002407479B40` · Support: `info@dynonode.com`.
